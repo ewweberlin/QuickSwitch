@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "logic.js" as Logic
 
@@ -310,7 +311,7 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Color.menu.scrim
+                    color: Commons.Color.menu.scrim
                     opacity: panel.shown ? 1 : 0
 
                     HoverHandler {
@@ -339,8 +340,8 @@ Item {
                         id: stripBg
                         anchors.fill: strip
                         radius: Style.cornerRadius
-                        color: Color.popups.background
-                        borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, 2)
+                        color: Commons.Color.popups.background
+                        borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, 2)
                     }
 
                     Flow {
@@ -390,11 +391,11 @@ Item {
                                     id: frame
                                     anchors.fill: parent
                                     radius: Style.cornerRadius
-                                    color: Color.popups.background
+                                    color: Commons.Color.popups.background
                                     clip: true
                                     borderSpec: Border.surfaceSpec(
                                         "popups", "border",
-                                        isSelected || hovered ? Color.menu.selectedBorder : Color.popups.border,
+                                        isSelected || hovered ? Commons.Color.menu.selectedBorder : Commons.Color.popups.border,
                                         2)
 
                                     // Omarchy selection/hover affordance: a subtle
@@ -402,7 +403,7 @@ Item {
                                     Rectangle {
                                         anchors.fill: parent
                                         visible: isSelected || hovered
-                                        color: Color.menu.selectedBackground
+                                        color: Commons.Color.menu.selectedBackground
                                     }
 
                                     // Snapshot taken while the switcher opens. The
@@ -469,14 +470,14 @@ Item {
                                     // can't be captured: dim area + centered icon.
                                     Rectangle {
                                         anchors.fill: parent
-                                        color: Qt.alpha(Color.foreground, 0.05)
+                                        color: Qt.alpha(Commons.Color.foreground, 0.05)
                                     }
 
                                     Rectangle {
                                         id: captureFallback
                                         anchors.fill: parent
                                         visible: !thumb.visible
-                                        color: Color.popups.background
+                                        color: Commons.Color.popups.background
 
                                         Image {
                                             anchors.centerIn: parent
@@ -538,7 +539,7 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         textFormat: Text.PlainText
                         text: root.windows.length ? root.windows[root.selected].title : ""
-                        color: Color.popups.text
+                        color: Commons.Color.popups.text
                         font.family: Style.font.family
                         font.pixelSize: Style.font.body
                         font.weight: Font.DemiBold
